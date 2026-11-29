@@ -272,7 +272,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
 .sp-hello .sp-hi{opacity:0;transform:translateY(26px);animation:spUp 1.4s ease-out .1s forwards}
 .sp-hello .sp-wish{opacity:0;transform:translateY(18px);animation:spUp 1.1s ease-out 1.2s forwards}
 .sp-hello .sp-go{opacity:0;transform:translateY(12px);animation:spUp .9s ease-out 2.2s forwards}
-.splash.instant .sp-title,.splash.instant .sp-q,.splash.instant .sp-name{animation:none;opacity:1;transform:none}
+.splash.instant .sp-title,.splash.instant .sp-q,.splash.instant .sp-name,.splash.instant .sp-hello .sp-hi,.splash.instant .sp-hello .sp-wish,.splash.instant .sp-hello .sp-go{animation:none;opacity:1;transform:none}
 .splash.leaving{animation:spOut .5s ease-in forwards}
 @keyframes spUp{to{opacity:1;transform:none}}
 @keyframes spOut{to{opacity:0;visibility:hidden}}
@@ -1091,6 +1091,82 @@ a.tile:hover{border-color:var(--brand)}
 .pb.cash{background:#E6F1E0;color:#1F5E36}
 .pb.bank{background:#E2EAF8;color:#244A8E}
 .tag.ptag{background:#EEF2F8;color:#244A8E}
+/* Khách đặt phòng */
+.bk-add{width:100%;min-height:54px;margin:12px 0 0;font-size:1.05rem;background:linear-gradient(180deg,#F9CF60 0%,#F0B43A 100%);border-color:#E3A62E;color:#2B2107;box-shadow:0 10px 18px -12px rgba(160,110,10,.9)}
+.bk-item{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:start;padding:12px 0;border-top:1px solid var(--sep)}
+.cband + #bkList .bk-item:first-child{border-top:0;padding-top:2px}
+.bk-item.past{opacity:.6}
+.bk-ch{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--c);color:#FFFFFF;font-size:.78rem;font-weight:800;white-space:nowrap;line-height:1.3}
+.bk-name{font-family:var(--font-display);font-weight:700;font-size:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.bk-name .bk-ch{font-family:var(--font-body, inherit)}
+.bk-now{background:#E3F0DD;color:#1F5E36}
+.bk-when{font-weight:600;color:var(--brand);margin-top:2px}
+.bk-meta{font-size:.9rem;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.bk-meta a{color:var(--brand);font-weight:700}
+.bk-acts{display:flex;flex-wrap:wrap;gap:4px 22px}
+.bk-acts .link-btn{white-space:nowrap}
+.bk-private{margin-top:10px}
+.bk-chs{display:flex;flex-wrap:wrap;gap:8px}
+.bk-ch-btn{border-width:1.5px}
+.bk-ch-btn[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#FFFFFF}
+.bk-card .field .lab{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.bk-rooms .row{gap:12px;padding:10px 0}
+.bk-rooms .rph{width:64px;height:48px}
+.bk-free{margin:0;padding:10px 12px;border-radius:12px;background:#F4EFE4;font-weight:600;color:var(--brand)}
+.bk-free:empty{display:none}
+.bk-card .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bk-card input{min-width:0;width:100%}
+.field > .inp-ic{min-width:0}
+@media (max-width:360px){.bk-card .grid2{grid-template-columns:minmax(0,1fr)}}
+.bk-free.warn{background:var(--bad-soft);color:var(--bad)}
+.rc-d.bk::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#2C4F92;box-shadow:0 0 0 2px #FFFFFF}
+.rc-d{position:relative}
+.rf-gh{margin:14px 0 6px;font-weight:700;color:var(--brand)}
+.rf-g{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.95rem}
+/* Thông tin khách vừa đặt: under the calendar while there are new rooms not saved yet */
+.has-nav .rc-save{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));padding-bottom:12px;margin:14px -18px -18px;z-index:5}
+.rc-day{margin-top:14px;padding:14px;border-radius:16px;background:#FBF7EF;border:1.5px solid #E8D9B5;scroll-margin-top:12px}
+.rg-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:8px}
+.rg-t{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:var(--brand)}
+.rg-private{margin:0;display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:#6B5A2E}
+.rg-private svg{width:16px;height:16px}
+.rc-day .grid2,.bk-card .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:420px){.rc-day .grid2,.bk-card .grid2{grid-template-columns:minmax(0,1fr)}}
+.rc-day .field .lab{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.rd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rd-t{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.22rem;color:var(--brand);outline:none}
+.rd-x{width:40px;height:40px;font-size:1.4rem;background:#FFFFFF}
+.rd-counts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rd-box{min-width:0;background:#FFFFFF;border:1.5px solid var(--card-line);border-radius:14px;padding:10px 12px}
+.rd-box b{display:block;font-size:.95rem;line-height:1.2}
+.rd-box span{display:block;font-size:.84rem;color:var(--muted);line-height:1.3}
+.rd-box .rd-n{font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.rd-box .rd-n small{font-size:1rem;color:var(--muted)}
+.rd-box.part{border-color:#F2B54A;background:#FFF8E6}
+.rd-box.full{border-color:#A8322D;background:#FBEAEA}
+.rd-box.full span{color:#8E2A26;font-weight:700}
+.rd-sub{margin:14px 0 2px;font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#6B5A2E}
+.rd-guests .bk-item:first-child{border-top:0}
+.rd-none{margin:4px 0 0;color:var(--muted)}
+.rd-unnamed{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#F4EFE4;font-size:.9rem;color:#5E4E28;display:grid;gap:8px}
+.rd-unnamed p{margin:0}
+.rd-rel{justify-self:start;min-height:40px;padding:6px 16px;font-size:.95rem;background:#FFFFFF}
+.rd-add{margin-top:14px;padding-top:14px;border-top:1.5px dashed #E1CFA3}
+.rd-add .bk-rooms{background:#FFFFFF;border:1.5px solid var(--card-line);border-radius:14px;padding:0 12px}
+.rd-add .bk-rooms .row:first-child{border-top:0}
+.rd-add .bk-rooms .name{font-weight:700}
+.rd-add .bk-rooms .sub{font-size:.88rem;color:var(--muted)}
+.rd-add .bk-rooms .sub.no{color:var(--bad);font-weight:700}
+.rd-ic{flex:none;width:46px;height:38px;border-radius:9px;display:grid;place-items:center;background:#EAF1EC;color:var(--brand)}
+.rd-ic svg{width:24px;height:24px}
+.rd-add .info{flex:1;min-width:0}
+.rc-d.sel{box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #2C4F92;z-index:1}
+.rc-legend .ld::before{border-radius:50%;width:10px;height:10px;background:#2C4F92;border-color:#2C4F92;vertical-align:0}
+.rd-add .bk-rooms .rph{width:52px;height:42px;border-radius:10px}
+.rd-lab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:6px}
+.rc-day .rd-lab .lab{margin:0}
+.rd-swap{font-size:.88rem;color:var(--muted);min-height:32px}
+@media (max-width:440px){.rc-day{padding:14px 12px}.rd-add .bk-rooms .rph,.rd-add .rd-ic{display:none}.rd-add .bk-rooms{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -1379,7 +1455,7 @@ a.tile:hover{border-color:var(--brand)}
     <span class="rf-txt"><b>Tìm phòng nhanh</b><small id="rfBarSub">Bấm để chọn ngày, xem còn mấy phòng trống</small></span>
     <span class="rf-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
   </button>
-  <p class="hint info-hint rc-help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01" stroke-width="2.6"/></svg><span>Có khách đặt thì bấm vào những <b>đêm</b> khách ở, mỗi lần bấm thêm 1 phòng đã đặt. Ví dụ khách ở 2 đêm từ ngày 24 thì bấm ngày 24 và 25, không bấm ngày trả phòng. Đã kín mà bấm tiếp thì quay về trống. Bấm xong, xem lại rồi bấm <b>Lưu lên web</b>: chỉ khi đó trang Đặt phòng mới đổi. Bấm nhầm thì bấm <b>Hủy thay đổi</b>.</span></p>
+  <p class="hint info-hint rc-help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01" stroke-width="2.6"/></svg><span>Bấm vào một <b>đêm</b> trên lịch rồi lướt xuống dưới lịch: xem khách đã đặt đêm đó, và điền <b>thông tin khách mới</b> (tên, đặt qua đâu, số phòng, số đêm). Phải điền xong mới bấm được <b>Lưu khách</b>. Trang Đặt phòng trên web chỉ đổi số phòng còn trống, tên, số điện thoại của khách chỉ lưu trong app.</span></p>
   <p class="notice" id="rcalNote" hidden></p>
   <div class="grps rc-rooms" role="group" aria-label="Loại phòng">
     <button type="button" class="grp gpic" data-rc-room="single" aria-pressed="true"><span class="gart ph" style="background-image:url(img/r-s1.jpg)"></span><span class="g-t">Phòng đơn<small>3 phòng</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></span></button>
@@ -1387,15 +1463,72 @@ a.tile:hover{border-color:var(--brand)}
   </div>
   <section class="card">
     <div id="rcal"></div>
-    <div class="rc-legend"><span>Còn trống</span><span class="lp">Đã đặt một phần</span><span class="lf">Kín phòng</span><span class="lc">Đã sửa, chưa lưu</span></div>
+    <div class="rc-legend"><span>Còn trống</span><span class="lp">Đã đặt một phần</span><span class="lf">Kín phòng</span><span class="ld">Có ghi tên khách</span></div>
+    <div class="rc-day" id="rcDay" hidden>
+      <div class="rd-head">
+        <h3 class="rd-t" id="rdTitle" tabindex="-1"></h3>
+        <button type="button" class="rf-x rd-x" id="rdClose" aria-label="Đóng thông tin đêm này">×</button>
+      </div>
+      <div class="rd-counts" id="rdCounts"></div>
+      <p class="rd-sub">Khách đã đặt đêm này</p>
+      <div class="rd-guests" id="rdGuests"></div>
+      <div class="rd-add" id="rdAdd">
+        <div class="rg-head">
+          <p class="rg-t" id="rgTitle">Thêm khách đặt từ đêm này</p>
+          <p class="rg-private"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Chỉ lưu trong app, không lên web</p>
+        </div>
+        <div class="stack">
+        <div class="grid2">
+          <div class="field">
+            <label for="rgName">Tên khách</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.8 7.5-6.8s7.5 2.8 7.5 6.8"/></svg><input id="rgName" type="text" autocomplete="off" placeholder="VD: Chị Lan, đoàn Hà Nội"></span>
+          </div>
+          <div class="field">
+            <label for="rgPhone">Số điện thoại</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2.1 2.1 0 0 1-2.3 2.1A16.6 16.6 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg><input id="rgPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="Không bắt buộc"></span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab" id="rgChLab">Khách đặt qua</span>
+          <div class="bk-chs" role="group" aria-labelledby="rgChLab"><button type="button" class="chip bk-ch-btn" data-rgch="zalo" style="--c:#0068FF" aria-pressed="false">Zalo</button><button type="button" class="chip bk-ch-btn" data-rgch="facebook" style="--c:#1877F2" aria-pressed="false">Facebook</button><button type="button" class="chip bk-ch-btn" data-rgch="booking" style="--c:#003580" aria-pressed="false">Booking</button><button type="button" class="chip bk-ch-btn" data-rgch="agoda" style="--c:#C2185B" aria-pressed="false">Agoda</button><button type="button" class="chip bk-ch-btn" data-rgch="phone" style="--c:#2D7A45" aria-pressed="false">Gọi điện</button><button type="button" class="chip bk-ch-btn" data-rgch="walkin" style="--c:#8A5A2B" aria-pressed="false">Đến trực tiếp</button><button type="button" class="chip bk-ch-btn" data-rgch="other" style="--c:#6B6458" aria-pressed="false">Khác</button></div>
+        </div>
+        <div class="field">
+          <div class="rd-lab"><span class="lab" id="rgRoomLab">Số phòng</span><button type="button" class="link-btn rd-swap" id="rgSwap"></button></div>
+          <div class="bk-rooms" id="rgRooms" role="group" aria-labelledby="rgRoomLab"></div>
+        </div>
+        <div class="field">
+          <span class="lab" id="rgNightLab">Số đêm ở</span>
+          <div class="bk-rooms" id="rgNights" role="group" aria-labelledby="rgNightLab"></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="rgDep">Đã cọc</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="2.8"/><path d="M5 6.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/><path d="M5 11.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/></svg><input id="rgDep" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-money></span>
+          </div>
+          <div class="field">
+            <label for="rgNote">Ghi chú</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><input id="rgNote" type="text" autocomplete="off" placeholder="VD: đến muộn"></span>
+          </div>
+        </div>
+        <p class="bk-free" id="rgFree"></p>
+        <p class="status" id="rgStatus" role="status"></p>
+        <button type="button" class="btn bk-add" id="rgSave">Lưu khách, cập nhật web</button>
+        </div>
+      </div>
+    </div>
     <div class="rc-save" id="rcSave" hidden>
       <p id="rcSaveText"></p>
       <div class="mdel-acts">
         <button type="button" class="btn" id="rcPublish">Lưu lên web</button>
-        <button type="button" class="btn ghost" id="rcDiscard">Hủy thay đổi</button>
+        <button type="button" class="btn ghost" id="rcDiscard">Bỏ các đêm này</button>
       </div>
     </div>
     <p class="status" id="rcalStatus" role="status"></p>
+  </section>
+  <section class="card" aria-labelledby="bkHead">
+    <div class="cband"><span class="cb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.7.2 4.6 2.2 4.6 5"/></svg></span><h2 id="bkHead">Khách đặt phòng</h2><svg class="nh-sprig" viewBox="0 0 66 44" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M4 40C18 30 34 16 60 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="18.7" cy="26.4" rx="4.2" ry="1.5" transform="rotate(-70 18.7 26.4)"/><ellipse cx="21.3" cy="30.0" rx="4.2" ry="1.5" transform="rotate(-2 21.3 30.0)"/><ellipse cx="23.0" cy="23.5" rx="3.9" ry="1.4" transform="rotate(-69 23.0 23.5)"/><ellipse cx="25.4" cy="26.9" rx="3.9" ry="1.4" transform="rotate(-1 25.4 26.9)"/><ellipse cx="27.5" cy="20.7" rx="3.7" ry="1.3" transform="rotate(-68 27.5 20.7)"/><ellipse cx="29.7" cy="23.9" rx="3.7" ry="1.3" transform="rotate(-0 29.7 23.9)"/><ellipse cx="32.2" cy="17.8" rx="3.4" ry="1.2" transform="rotate(-67 32.2 17.8)"/><ellipse cx="34.2" cy="20.8" rx="3.4" ry="1.2" transform="rotate(1 34.2 20.8)"/><ellipse cx="37.3" cy="14.9" rx="3.2" ry="1.1" transform="rotate(-65 37.3 14.9)"/><ellipse cx="39.0" cy="17.8" rx="3.2" ry="1.1" transform="rotate(3 39.0 17.8)"/><ellipse cx="42.7" cy="12.1" rx="2.9" ry="1.0" transform="rotate(-62 42.7 12.1)"/><ellipse cx="44.2" cy="14.8" rx="2.9" ry="1.0" transform="rotate(6 44.2 14.8)"/><ellipse cx="48.5" cy="9.4" rx="2.6" ry="0.9" transform="rotate(-60 48.5 9.4)"/><ellipse cx="49.7" cy="11.9" rx="2.6" ry="0.9" transform="rotate(8 49.7 11.9)"/><ellipse cx="54.6" cy="6.8" rx="2.4" ry="0.8" transform="rotate(-58 54.6 6.8)"/><ellipse cx="55.6" cy="9.1" rx="2.4" ry="0.8" transform="rotate(10 55.6 9.1)"/><ellipse cx="61.1" cy="4.4" rx="2.1" ry="0.8" transform="rotate(-55 61.1 4.4)"/><ellipse cx="61.9" cy="6.4" rx="2.1" ry="0.8" transform="rotate(13 61.9 6.4)"/><ellipse cx="61.6" cy="5.4" rx="2.1" ry="0.8" transform="rotate(-21 61.6 5.4)"/><path d="M8 40C22 34 38 30 62 28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="28.3" cy="31.3" rx="3.4" ry="1.3" transform="rotate(-49 28.3 31.3)"/><ellipse cx="29.2" cy="34.8" rx="3.4" ry="1.3" transform="rotate(19 29.2 34.8)"/><ellipse cx="34.3" cy="30.2" rx="3.1" ry="1.2" transform="rotate(-46 34.3 30.2)"/><ellipse cx="35.0" cy="33.3" rx="3.1" ry="1.2" transform="rotate(22 35.0 33.3)"/><ellipse cx="40.8" cy="29.1" rx="2.7" ry="1.0" transform="rotate(-44 40.8 29.1)"/><ellipse cx="41.3" cy="32.0" rx="2.7" ry="1.0" transform="rotate(24 41.3 32.0)"/><ellipse cx="47.7" cy="28.3" rx="2.4" ry="0.9" transform="rotate(-42 47.7 28.3)"/><ellipse cx="48.1" cy="30.8" rx="2.4" ry="0.9" transform="rotate(26 48.1 30.8)"/><ellipse cx="55.2" cy="27.6" rx="2.0" ry="0.8" transform="rotate(-40 55.2 27.6)"/><ellipse cx="55.4" cy="29.7" rx="2.0" ry="0.8" transform="rotate(28 55.4 29.7)"/><ellipse cx="63.3" cy="27.0" rx="1.7" ry="0.7" transform="rotate(-39 63.3 27.0)"/><ellipse cx="63.4" cy="28.8" rx="1.7" ry="0.7" transform="rotate(29 63.4 28.8)"/><ellipse cx="63.4" cy="27.9" rx="1.7" ry="0.7" transform="rotate(-5 63.4 27.9)"/></g></svg></div>
+    <div id="bkList"></div>
+    <p class="hint bk-private">Tên, số điện thoại, ghi chú của khách chỉ lưu trong app quản lý, không hiện lên website. Website chỉ thấy đêm nào còn phòng.</p>
   </section>
 </div>
 
@@ -1405,6 +1538,45 @@ a.tile:hover{border-color:var(--brand)}
     <p class="hint" style="margin:0 0 10px">Chọn một đêm. Mỗi ô ghi số phòng đơn, phòng đôi còn trống.</p>
     <div id="rfCal"></div>
     <div class="rc-find" id="rcFind" hidden aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="rf-sheet" id="bkSheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+  <div class="rf-card bk-card">
+    <div class="rf-head"><h2 id="bkTitle">Sửa thông tin khách</h2><button type="button" class="rf-x" id="bkClose" aria-label="Đóng">×</button></div>
+    <p class="bk-free" id="bkWhen"></p>
+    <form id="bkForm" class="stack" novalidate>
+      <div class="grid2">
+          <div class="field">
+            <label for="bkName">Tên khách</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4 3.4-6.8 7.5-6.8s7.5 2.8 7.5 6.8"/></svg><input id="bkName" type="text" autocomplete="off" placeholder="VD: Chị Lan, đoàn Hà Nội"></span>
+          </div>
+          <div class="field">
+            <label for="bkPhone">Số điện thoại</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12 12 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2.1 2.1 0 0 1-2.3 2.1A16.6 16.6 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg><input id="bkPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="Không bắt buộc"></span>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lab" id="bkChLab">Khách đặt qua</span>
+          <div class="bk-chs" role="group" aria-labelledby="bkChLab"><button type="button" class="chip bk-ch-btn" data-bkch="zalo" style="--c:#0068FF" aria-pressed="false">Zalo</button><button type="button" class="chip bk-ch-btn" data-bkch="facebook" style="--c:#1877F2" aria-pressed="false">Facebook</button><button type="button" class="chip bk-ch-btn" data-bkch="booking" style="--c:#003580" aria-pressed="false">Booking</button><button type="button" class="chip bk-ch-btn" data-bkch="agoda" style="--c:#C2185B" aria-pressed="false">Agoda</button><button type="button" class="chip bk-ch-btn" data-bkch="phone" style="--c:#2D7A45" aria-pressed="false">Gọi điện</button><button type="button" class="chip bk-ch-btn" data-bkch="walkin" style="--c:#8A5A2B" aria-pressed="false">Đến trực tiếp</button><button type="button" class="chip bk-ch-btn" data-bkch="other" style="--c:#6B6458" aria-pressed="false">Khác</button></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="bkDep">Đã cọc</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="2.8"/><path d="M5 6.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/><path d="M5 11.5v5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-5"/></svg><input id="bkDep" type="text" inputmode="numeric" autocomplete="off" placeholder="0" data-money></span>
+          </div>
+          <div class="field">
+            <label for="bkNote">Ghi chú</label>
+            <span class="inp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><input id="bkNote" type="text" autocomplete="off" placeholder="VD: đến muộn"></span>
+          </div>
+        </div>
+      <p class="hint" style="margin:0">Muốn đổi đêm ở hay số phòng thì bấm Khách hủy rồi ghi lại khách trên lịch.</p>
+      <p class="status" id="bkStatus" role="status"></p>
+      <div class="split-acts">
+        <button type="submit" class="btn" id="bkSave">Lưu thông tin khách</button>
+        <button type="button" class="btn ghost" id="bkCancel">Thôi</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -3595,7 +3767,7 @@ a.tile:hover{border-color:var(--brand)}
      The website's Đặt phòng page reads it to cross out full nights. */
   var RC_KEY = {single:'don', double:'doi'};
   var RC_DRAFT_KEY = 'nana-rcal-draft';
-  var rcal = {saved:{don:{}, doi:{}}, changes:{don:{}, doi:{}}, loaded:false, room:'single', view:null, busy:false, seeded:false, pick:''};
+  var rcal = {saved:{don:{}, doi:{}}, changes:{don:{}, doi:{}}, loaded:false, room:'single', view:null, busy:false, seeded:false, pick:'', sel:''};
   (function(){ var d = load(RC_DRAFT_KEY); if (d) rcal.changes = rcCleanChanges(d); })();
   function rcCleanChanges(src){
     var o = {don:{}, doi:{}};
@@ -3667,7 +3839,10 @@ a.tile:hover{border-color:var(--brand)}
     var n = rcChangeCount(), keep = rcal.changes;
     rcal.changes = {don:{}, doi:{}}; rcStoreDraft();
     renderRoomCal(); renderHome();
-    showToast('Đã hủy ' + n + ' thay đổi, lịch về như đang có trên web.', function(){ rcal.changes = keep; rcStoreDraft(); renderRoomCal(); renderHome(); });
+    showToast('Đã hủy ' + n + ' thay đổi, lịch về như đang có trên web.', function(){
+      rcal.changes = keep; rcStoreDraft();
+      renderRoomCal(); renderHome();
+    });
   }
   function renderRoomCal(){
     var box = $('rcal'); if (!box) return;
@@ -3687,17 +3862,19 @@ a.tile:hover{border-color:var(--brand)}
     for (var d = 1; d <= dim; d++) {
       var k = ymd(new Date(y, m, d));
       var b = rcVal(key, k), chg = Object.prototype.hasOwnProperty.call(rcal.changes[key], k);
+      var hasBk = bkGuestsOn(k).some(function(x){ return rcal.room === 'single' ? x.b.single : x.b.double; });
       var lb = b >= cnt ? 'Kín' : b ? 'Đặt ' + b + '/' + cnt : 'Trống';
-      h += '<button type="button" class="rc-d' + (b >= cnt ? ' full' : b ? ' part' : '') + (k === today ? ' today' : '') + (chg ? ' chg' : '') + '" data-rc-day="' + k + '"' +
+      h += '<button type="button" class="rc-d' + (b >= cnt ? ' full' : b ? ' part' : '') + (k === today ? ' today' : '') + (chg ? ' chg' : '') + (hasBk ? ' bk' : '') + (k === rcal.sel ? ' sel' : '') + '" data-rc-day="' + k + '"' + (k === rcal.sel ? ' aria-current="date"' : '') +
         (k < today || canWrite === false || !rcal.loaded ? ' disabled' : '') + ' aria-label="Đêm ' + d + '/' + (m + 1) + ': ' + lb + '">' + d + '<small>' + lb + '</small></button>';
     }
     box.innerHTML = h + '</div>';
+    renderBookings(); renderRcDay();
     if (!$('rfSheet').hidden) renderFindSheet();
     renderFindBar();
     var nc = rcChangeCount();
     $('rcSave').hidden = !nc && !rcal.busy;
-    $('rcSaveText').textContent = rcal.busy ? 'Đang lưu lên web…' : 'Đã sửa ' + nc + ' đêm, chưa lưu. Trang Đặt phòng trên web chưa đổi.';
-    $('rcPublish').disabled = rcal.busy || !nc || canWrite === false;
+    $('rcSaveText').textContent = rcal.busy ? 'Đang lưu lên web…' : 'Có ' + nc + ' đêm đã bấm ở bản cũ, chưa lên web. Bỏ đi rồi ghi lại khách: bấm vào đêm, điền thông tin khách.';
+    $('rcPublish').hidden = true;
     $('rcDiscard').disabled = rcal.busy || !nc;
   }
   /* "Tìm phòng": how many rooms of each kind are still free on the picked night. */
@@ -3753,14 +3930,19 @@ a.tile:hover{border-color:var(--brand)}
     var pending = Object.prototype.hasOwnProperty.call(rcal.changes.don, k) || Object.prototype.hasOwnProperty.call(rcal.changes.doi, k);
     el.innerHTML = '<p class="rf-day">Đêm ' + DOW[dt.getDay()].toLowerCase() + ', ' + dmy(k) + '</p>' +
       '<div class="rf-grid">' + box('Phòng đơn', fS, cS) + box('Phòng đôi', fD, cD) + '</div>' +
-      (pending ? '<p class="rf-note">Đêm này có thay đổi chưa lưu lên web; số trên đã tính cả thay đổi đó.</p>' : '');
+      (pending ? '<p class="rf-note">Đêm này có thay đổi chưa lưu lên web; số trên đã tính cả thay đổi đó.</p>' : '') +
+      (function(){
+        var g = bkGuestsOn(k); if (!g.length) return '';
+        return '<p class="rf-gh">Khách ở đêm này</p>' + g.map(function(x){ var ch = bkChannel(x.b.channel);
+          return '<p class="rf-g"><span class="bk-ch" style="--c:' + ch.c + '">' + esc(ch.t) + '</span>' + esc(x.b.name) + ' · ' + bkRoomsText(x.b) + '</p>'; }).join('');
+      })();
   }
   function tonightText(){
     if (!rcal.loaded) return '';
     var t = todayYmd();
     var nc = rcChangeCount();
     return 'Đêm nay còn ' + (rcCount('single') - N(rcal.saved.don[t])) + '/' + rcCount('single') + ' phòng đơn · ' + (rcCount('double') - N(rcal.saved.doi[t])) + '/' + rcCount('double') + ' phòng đôi' +
-      (nc ? ' · ' + nc + ' đêm chưa lưu lên web' : '');
+      (nc ? ' · ' + nc + ' đêm bấm ở bản cũ chưa lên web' : '');
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -3777,16 +3959,371 @@ a.tile:hover{border-color:var(--brand)}
       return;
     }
     var step = b.getAttribute('data-rc-step');
-    if (step) { rcal.view = new Date(rcal.view.getFullYear(), rcal.view.getMonth() + (+step), 1); renderRoomCal(); return; }
+    if (step) { rcal.view = new Date(rcal.view.getFullYear(), rcal.view.getMonth() + (+step), 1); rcal.sel = ''; renderRoomCal(); return; }
     var k = b.getAttribute('data-rc-day');
-    if (k && canWrite !== false && rcal.loaded) {
-      var key = RC_KEY[rcal.room], v = (rcVal(key, k) + 1) % (rcCount(rcal.room) + 1);
-      if (v === N(rcal.saved[key][k])) delete rcal.changes[key][k]; else rcal.changes[key][k] = v;
-      rcStoreDraft();
-      setStatus('rcalStatus', '');
+    if (k && canWrite !== false && rcal.loaded) selectNight(k);
+  });
+
+  /* ---------- Khách đặt phòng: who booked the rooms tapped on the calendar.
+     Kept in bookings/{id} (needs the shop password); the website's calendar only ever gets room counts. ---------- */
+  var BK_CH = [{"k": "zalo", "t": "Zalo", "c": "#0068FF"}, {"k": "facebook", "t": "Facebook", "c": "#1877F2"}, {"k": "booking", "t": "Booking", "c": "#003580"}, {"k": "agoda", "t": "Agoda", "c": "#C2185B"}, {"k": "phone", "t": "Gọi điện", "c": "#2D7A45"}, {"k": "walkin", "t": "Đến trực tiếp", "c": "#8A5A2B"}, {"k": "other", "t": "Khác", "c": "#6B6458"}];
+  var BK_FORM_KEY = 'nana-rcal-guest';
+  var bk = {list:{}, loaded:false, error:'', edit:null, editCh:'', busy:false, ret:null, pendingId:'', skip:false, ch:''};
+  function bkChannel(k){ return BK_CH.filter(function(c){ return c.k === k; })[0] || BK_CH[BK_CH.length - 1]; }
+  function bkRoomsMap(src){
+    var o = {don:{}, doi:{}};
+    ['don', 'doi'].forEach(function(r){
+      var m = (src && src[r] && typeof src[r] === 'object') ? src[r] : {};
+      Object.keys(m).forEach(function(k){ var n = parseInt(m[k], 10); if (n > 0 && /^\d{4}-\d\d-\d\d$/.test(k)) o[r][k] = Math.min(n, rcCount(r === 'don' ? 'single' : 'double')); });
+    });
+    return o;
+  }
+  function bkClean(x){
+    x = x || {};
+    var rooms = bkRoomsMap(x.rooms), keys = {};
+    Object.keys(rooms.don).concat(Object.keys(rooms.doi)).forEach(function(k){ keys[k] = 1; });
+    var nights = Object.keys(keys).sort(), last = nights[nights.length - 1], co = '';
+    if (last) { var p = last.split('-'); co = ymd(new Date(+p[0], +p[1] - 1, +p[2] + 1)); }
+    function most(m){ return Object.keys(m).reduce(function(t, k){ return Math.max(t, m[k]); }, 0); }
+    return {name:String(x.name || '').trim().slice(0, 80), phone:String(x.phone || '').trim().slice(0, 20), channel:bkChannel(String(x.channel || '')).k,
+      deposit:N(x.deposit), note:String(x.note || '').trim().slice(0, 200), rooms:rooms, nights:nights, checkin:nights[0] || '', checkout:co,
+      single:most(rooms.don), double:most(rooms.doi), staff:String(x.staff || ''), createdAt:String(x.createdAt || ''), updatedAt:String(x.updatedAt || '')};
+  }
+  function bkStored(b){ return {name:b.name, phone:b.phone, channel:b.channel, deposit:b.deposit, note:b.note, rooms:b.rooms, staff:b.staff, createdAt:b.createdAt, updatedAt:b.updatedAt}; }
+  /* Rooms a booking holds on each night, added (+1) or taken away (-1) */
+  function bkDelta(b, sign){
+    var out = {don:{}, doi:{}};
+    ['don', 'doi'].forEach(function(r){ Object.keys(b.rooms[r]).forEach(function(k){ out[r][k] = sign * b.rooms[r][k]; }); });
+    return out;
+  }
+  function subscribeBookings(){
+    try {
+      dbApi.collection('bookings').onSnapshot(function(s){
+        var m = {};
+        s.docs.forEach(function(d){ m[d.id] = bkClean(d.data()); });
+        bk.list = m; bk.loaded = true; bk.error = '';
+        renderRoomCal();
+      }, function(e){ bk.loaded = true; bk.error = errMsg(e); renderBookings(); });
+    } catch (e) { bk.error = errMsg(e); }
+  }
+  /* Take a cancelled booking's rooms off the public calendar (counts only), on top of what is saved now. */
+  function applyRoomDelta(delta, done){
+    var t = todayYmd(), out = {don:{}, doi:{}}, any = false;
+    ['don', 'doi'].forEach(function(r){
+      var cap = rcCount(r === 'don' ? 'single' : 'double'), m = {};
+      Object.keys(rcal.saved[r]).forEach(function(k){ m[k] = rcal.saved[r][k]; });
+      Object.keys(delta[r]).forEach(function(k){
+        if (k < t || !delta[r][k]) return;
+        any = true;
+        m[k] = Math.max(0, Math.min(cap, N(m[k]) + delta[r][k]));
+        if (Object.prototype.hasOwnProperty.call(rcal.changes[r], k)) rcal.changes[r][k] = Math.max(0, Math.min(cap, rcal.changes[r][k] + delta[r][k]));
+      });
+      Object.keys(m).sort().forEach(function(k){ if (k >= t && m[k] > 0) out[r][k] = m[k]; });
+    });
+    if (!any) { if (done) done(true); return; }
+    rcStoreDraft();
+    var body = {don:out.don, doi:out.doi, updatedAt:new Date().toISOString()};
+    write(function(){ return dbApi.doc('public/lich-phong').set(body); }, 'rcalStatus').then(function(ok){
+      if (ok) rcal.saved = rcClean(body);
       renderRoomCal(); renderHome();
-      refocus('[data-rc-day="' + k + '"]');
+      if (done) done(ok);
+    });
+  }
+  function bkRoomsText(b){
+    var a = [];
+    if (b.double) a.push(b.double + ' phòng đôi');
+    if (b.single) a.push(b.single + ' phòng đơn');
+    return a.join(' · ');
+  }
+  function bkGuestsOn(k){
+    return Object.keys(bk.list).map(function(id){ return {id:id, b:bk.list[id]}; })
+      .filter(function(x){ return x.b.rooms.don[k] || x.b.rooms.doi[k]; })
+      .sort(function(a, b){ return a.b.checkin.localeCompare(b.b.checkin) || a.b.name.localeCompare(b.b.name, 'vi'); });
+  }
+  function bkWhenText(b){
+    var n = b.nights.length, cont = n && b.checkout === (function(){ var p = b.checkin.split('-'); return ymd(new Date(+p[0], +p[1] - 1, +p[2] + n)); })();
+    return cont ? dm(b.checkin) + ' → ' + dm(b.checkout) + ' · ' + n + ' đêm' : 'Đêm ' + b.nights.map(dm).join(', ');
+  }
+  function renderBookings(){
+    var el = $('bkList'); if (!el) return;
+    if (dbState !== 'ready' || !bk.loaded) { el.innerHTML = '<p class="empty">' + (bk.error ? esc(bk.error) : 'Đang tải…') + '</p>'; return; }
+    var v = rcal.view || new Date(), y = v.getFullYear(), m = v.getMonth();
+    var from = ymd(new Date(y, m, 1)), to = ymd(new Date(y, m + 1, 1)), today = todayYmd();
+    var rows = Object.keys(bk.list).map(function(id){ return {id:id, b:bk.list[id]}; })
+      .filter(function(x){ return x.b.nights.some(function(k){ return k >= from && k < to; }); })
+      .sort(function(a, b){ return a.b.checkin.localeCompare(b.b.checkin) || a.b.name.localeCompare(b.b.name, 'vi'); });
+    $('bkHead').textContent = 'Khách đặt phòng tháng ' + (m + 1) + '/' + y + (rows.length ? ' (' + rows.length + ')' : '');
+    if (!rows.length) { el.innerHTML = '<p class="empty">Tháng này chưa có khách nào được ghi tên. Bấm vào đêm khách nhận phòng trên lịch rồi điền thông tin khách.</p>'; return; }
+    el.innerHTML = rows.map(function(x){ return bkItemHtml(x, today); }).join('');
+  }
+
+  /* ---------- Tapping a night: who is booked that night, and a form for a new guest starting that night ---------- */
+  var RD_MAX_NIGHTS = 30;
+  bk.qty = 0; bk.nights = 1; bk.adding = false;
+  function rdNights(k, n){
+    var p = k.split('-'), out = [];
+    for (var i = 0; i < n; i++) out.push(ymd(new Date(+p[0], +p[1] - 1, +p[2] + i)));
+    return out;
+  }
+  function rdAddDays(k, n){ var p = k.split('-'); return ymd(new Date(+p[0], +p[1] - 1, +p[2] + n)); }
+  /* Rooms already taken on a night: what is on the web, or this phone's unsaved fix if that is higher. */
+  function rdTaken(r, k){ return Math.max(N(rcal.saved[r][k]), rcVal(r, k)); }
+  /* Fewest rooms of each kind free over the whole stay, and the night where it is lowest. */
+  function rdFree(k, n){
+    var free = {don:rcCount('single'), doi:rcCount('double')}, worst = {don:'', doi:''};
+    rdNights(k, n).forEach(function(d){
+      ['don', 'doi'].forEach(function(r){
+        var f = Math.max(0, rcCount(r === 'don' ? 'single' : 'double') - rdTaken(r, d));
+        if (f < free[r]) { free[r] = f; worst[r] = d; }
+      });
+    });
+    return {free:free, worst:worst};
+  }
+  function readGuest(pfx){
+    return {name:$(pfx + 'Name').value.trim(), phone:$(pfx + 'Phone').value.trim(), channel:pfx === 'rg' ? bk.ch : bk.editCh,
+      deposit:Math.max(0, parseMoney($(pfx + 'Dep').value)), note:$(pfx + 'Note').value.trim()};
+  }
+  function storeGuestDraft(){
+    var g = readGuest('rg');
+    if (g.name || g.phone || g.note || g.deposit || bk.ch || bk.pendingId || bk.qty || bk.nights > 1)
+      save(BK_FORM_KEY, {name:g.name, phone:g.phone, note:g.note, dep:$('rgDep').value, ch:bk.ch, id:bk.pendingId, qty:bk.qty, nights:bk.nights});
+    else { try { localStorage.removeItem(BK_FORM_KEY); } catch (e) {} }
+  }
+  function clearGuestForm(){
+    ['rgName', 'rgPhone', 'rgDep', 'rgNote'].forEach(function(id){ $(id).value = ''; });
+    bk.ch = ''; bk.pendingId = ''; bk.qty = 0; bk.nights = 1;
+    setStatus('rgStatus', '');
+    storeGuestDraft();
+  }
+  (function(){
+    var g = load(BK_FORM_KEY); if (!g || typeof g !== 'object') return;
+    $('rgName').value = String(g.name || ''); $('rgPhone').value = String(g.phone || ''); $('rgNote').value = String(g.note || ''); $('rgDep').value = String(g.dep || '');
+    bk.ch = String(g.ch || ''); bk.pendingId = String(g.id || '');
+    bk.qty = Math.max(0, Math.min(rcCount('single'), parseInt(g.qty, 10) || 0));
+    bk.nights = Math.max(1, Math.min(RD_MAX_NIGHTS, parseInt(g.nights, 10) || 1));
+  })();
+  function selectNight(k){
+    var first = rcal.sel !== k;
+    rcal.sel = k;
+    /* A new form starts with one room of the kind being looked at, if that night still has one free. */
+    if (first && !bk.qty && !bk.pendingId) {
+      var r = RC_KEY[rcal.room], f = rdFree(k, bk.nights).free[r];
+      if (f > 0) { bk.qty = 1; storeGuestDraft(); }
     }
+    setStatus('rgStatus', ''); setStatus('rcalStatus', '');
+    renderRoomCal();
+    /* The page stays where it is: staff scroll down to the night's details themselves. */
+    var d = document.querySelector('[data-rc-day="' + k + '"]'); if (d) d.focus({preventScroll:true});
+  }
+  function closeNight(){
+    var k = rcal.sel; rcal.sel = '';
+    renderRoomCal();
+    if (k) refocus('[data-rc-day="' + k + '"]');
+  }
+  function bkItemHtml(x, today, night){
+    var b = x.b, ch = bkChannel(b.channel), past = !b.checkout || b.checkout <= today, now = b.checkin <= today && b.checkout > today;
+    var tel = b.phone.replace(/[^\d+]/g, ''), rooms = bkRoomsText(b);
+    if (night) {
+      var a = [];
+      if (b.rooms.doi[night]) a.push(b.rooms.doi[night] + ' phòng đôi');
+      if (b.rooms.don[night]) a.push(b.rooms.don[night] + ' phòng đơn');
+      rooms = a.join(' · ');
+    }
+    return '<div class="bk-item' + (past ? ' past' : '') + '">' +
+      '<div class="bk-main"><div class="bk-name"><span class="bk-ch" style="--c:' + ch.c + '">' + esc(ch.t) + '</span>' + esc(b.name || 'Khách') + (now ? '<span class="tag bk-now">Đang ở</span>' : past ? '<span class="tag">Đã ở</span>' : '') + '</div>' +
+      '<div class="bk-when">' + rooms + ' · ' + bkWhenText(b) + '</div>' +
+      '<div class="bk-meta">' + [tel ? '<a href="tel:' + esc(tel) + '">' + esc(b.phone) + '</a>' : '', b.deposit ? 'Đã cọc ' + money(b.deposit) : '', b.note ? esc(b.note) : '']
+        .filter(Boolean).join(' · ') + '</div></div>' +
+      (past || canWrite === false ? '' : '<div class="bk-acts"><button type="button" class="link-btn" data-bk-edit="' + esc(x.id) + '">Sửa thông tin</button>' +
+        '<button type="button" class="link-btn danger" data-bk-del="' + esc(x.id) + '">Khách hủy</button></div>') +
+      '</div>';
+  }
+  function renderRcDay(){
+    var box = $('rcDay'), k = rcal.sel;
+    if (k && k < todayYmd()) k = rcal.sel = '';
+    box.hidden = !k || !rcal.loaded;
+    if (box.hidden) return;
+    var p = k.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]), today = todayYmd();
+    $('rdTitle').textContent = 'Đêm ' + DOW[dt.getDay()].toLowerCase() + ', ' + dmy(k);
+    /* Rooms booked that night */
+    function cbox(r, name, photo){
+      var cap = rcCount(r === 'don' ? 'single' : 'double'), b = rcVal(r, k), f = Math.max(0, cap - b);
+      return '<div class="rd-box' + (f ? (b ? ' part' : '') : ' full') + '"><b>' + name + '</b>' +
+        '<span class="rd-n">' + b + '<small>/' + cap + '</small></span><span>' + (f ? 'đã đặt · còn ' + f + ' trống' : 'đã đặt · hết phòng') + '</span></div>';
+    }
+    $('rdCounts').innerHTML = cbox('don', 'Phòng đơn', ROOM_PHOTO.single) + cbox('doi', 'Phòng đôi', ROOM_PHOTO.double);
+    /* Guests staying that night, and rooms on the calendar that have no guest written down */
+    var g = bkGuestsOn(k), named = {don:0, doi:0};
+    g.forEach(function(x){ named.don += N(x.b.rooms.don[k]); named.doi += N(x.b.rooms.doi[k]); });
+    var un = [];
+    if (N(rcal.saved.doi[k]) > named.doi) un.push((N(rcal.saved.doi[k]) - named.doi) + ' phòng đôi');
+    if (N(rcal.saved.don[k]) > named.don) un.push((N(rcal.saved.don[k]) - named.don) + ' phòng đơn');
+    $('rdGuests').innerHTML = (!bk.loaded ? '<p class="rd-none">' + (bk.error ? esc(bk.error) : 'Đang tải…') + '</p>' :
+      g.length ? g.map(function(x){ return bkItemHtml(x, today, k); }).join('') : '<p class="rd-none">Chưa có khách nào được ghi tên cho đêm này.</p>') +
+      (un.length ? '<div class="rd-unnamed"><p>Có ' + un.join(' và ') + ' đã đặt trên lịch nhưng chưa ghi tên khách. Muốn ghi tên thì bấm <b>Bỏ khỏi lịch</b> rồi nhập lại khách ở dưới.</p>' +
+        (canWrite === false ? '' : '<button type="button" class="btn ghost rd-rel" data-rd-release="' + k + '">Bỏ khỏi lịch</button>') + '</div>' : '');
+    /* The new guest form */
+    var add = canWrite !== false;
+    $('rdAdd').hidden = !add;
+    if (!add) return;
+    var fr = rdFree(k, bk.nights), co = rdAddDays(k, bk.nights);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rgch]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-rgch') === bk.ch)); });
+    function step(attr, val, q, min, max, label){
+      return '<div class="stepper"><button type="button" class="minus" ' + attr + '="' + val + '" data-d="-1" aria-label="Bớt 1 ' + label + '"' + (q <= min ? ' disabled' : '') + '>−</button>' +
+        '<output aria-live="polite">' + q + '</output>' +
+        '<button type="button" class="plus" ' + attr + '="' + val + '" data-d="1" aria-label="Thêm 1 ' + label + '"' + (q >= max ? ' disabled' : '') + '>+</button></div>';
+    }
+    /* One room kind: the one picked above the calendar (Phòng đơn / Phòng đôi). */
+    var rk = RC_KEY[rcal.room], kind = rcal.room === 'single' ? 'đơn' : 'đôi', other = rcal.room === 'single' ? 'đôi' : 'đơn';
+    var q = bk.qty, f = fr.free[rk], cap = rcCount(rcal.room);
+    var sub = f ? 'Còn ' + f + ' phòng ' + kind + ' trống' + (bk.nights > 1 ? ' cả ' + bk.nights + ' đêm' : '') : (bk.nights > 1 ? 'Hết phòng ' + kind + ' đêm ' + dm(fr.worst[rk]) : 'Hết phòng ' + kind);
+    $('rgRoomLab').textContent = 'Số phòng ' + kind;
+    $('rgSwap').textContent = 'Đổi sang phòng ' + other;
+    $('rgRooms').innerHTML = '<div class="row"><span class="rph" style="background-image:url(' + ROOM_PHOTO[rcal.room] + ')"></span><div class="info"><div class="name">' + (q ? q + ' phòng ' + kind : 'Chưa chọn phòng') + '</div>' +
+      '<div class="sub' + (f ? '' : ' no') + '">' + sub + '</div></div>' + step('data-rgroom', 'q', q, 0, Math.max(q, Math.min(cap, f)), 'phòng ' + kind) + '</div>';
+    $('rgNights').innerHTML = '<div class="row"><span class="rd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></span><div class="info"><div class="name">' + bk.nights + ' đêm</div>' +
+      '<div class="sub">Nhận phòng ' + dm(k) + ' · trả phòng ' + dm(co) + '</div></div>' + step('data-rgnight', 'n', bk.nights, 1, RD_MAX_NIGHTS, 'đêm') + '</div>';
+    var warn = [];
+    if (q > f) warn.push('Đêm ' + dm(fr.worst[rk]) + ' chỉ còn ' + f + ' phòng ' + kind + ' trống.');
+    $('rgFree').textContent = warn.join(' ');
+    $('rgFree').classList.toggle('warn', warn.length > 0);
+    $('rgTitle').textContent = 'Thêm khách đặt từ đêm ' + dm(k);
+    $('rgSave').disabled = bk.adding;
+    $('rgSave').textContent = bk.adding ? 'Đang lưu…' : 'Lưu khách, cập nhật web';
+  }
+  /* Rooms on the calendar with no guest written down (from before guests were recorded) come off the website. */
+  function releaseUnnamed(k){
+    var named = {don:0, doi:0}, delta = {don:{}, doi:{}}, back = {don:{}, doi:{}};
+    bkGuestsOn(k).forEach(function(x){ named.don += N(x.b.rooms.don[k]); named.doi += N(x.b.rooms.doi[k]); });
+    ['don', 'doi'].forEach(function(r){ var u = N(rcal.saved[r][k]) - named[r]; if (u > 0) { delta[r][k] = -u; back[r][k] = u; } });
+    applyRoomDelta(delta, function(ok){
+      if (ok) showToast('Đã bỏ phòng chưa ghi tên đêm ' + dm(k) + ' khỏi lịch trên web.', function(){ applyRoomDelta(back); });
+    });
+  }
+  /* "Lưu khách": the guest's details go to bookings/{id} (private), then the rooms are added to the website's
+     calendar (counts only). The id is kept until both are saved, so pressing again after a network error
+     does not make a second booking. */
+  function saveNightGuest(){
+    var k = rcal.sel;
+    if (!k || !dbApi || canWrite === false || bk.adding || rcal.busy) return;
+    var g = readGuest('rg');
+    if (!g.name) { setStatus('rgStatus', 'Nhập tên khách.', true); $('rgName').focus(); return; }
+    if (!g.channel) { setStatus('rgStatus', 'Chọn khách đặt qua đâu (Zalo, Facebook, Booking…).', true); var c = document.querySelector('[data-rgch]'); if (c) c.focus(); return; }
+    if (!bk.qty) { setStatus('rgStatus', 'Chọn số phòng khách đặt.', true); var p = document.querySelector('[data-rgroom][data-d="1"]:not(:disabled)'); if (p) p.focus(); return; }
+    var fr = rdFree(k, bk.nights);
+    var rk = RC_KEY[rcal.room];
+    if (bk.qty > fr.free[rk]) { setStatus('rgStatus', 'Không đủ phòng trống. Bớt số phòng hoặc số đêm.', true); return; }
+    var rooms = {don:{}, doi:{}};
+    rdNights(k, bk.nights).forEach(function(d){ rooms[rk][d] = bk.qty; });
+    var ref;
+    try { ref = bk.pendingId ? dbApi.doc('bookings/' + bk.pendingId) : dbApi.collection('bookings').doc(); } catch (e) { setStatus('rgStatus', errMsg(e), true); return; }
+    bk.pendingId = ref.id; storeGuestDraft();
+    var now = new Date().toISOString();
+    var body = {name:g.name.slice(0, 80), phone:g.phone.slice(0, 20), channel:g.channel, deposit:g.deposit, note:g.note.slice(0, 200),
+      rooms:rooms, staff:staff || '', createdAt:now, updatedAt:now};
+    var b = bkClean(body), what = bkRoomsText(b) + ', ' + dm(b.checkin) + ' → ' + dm(b.checkout);
+    bk.adding = true; renderRcDay();
+    write(function(){ return ref.set(body); }, 'rgStatus').then(function(ok){
+      if (!ok) { bk.adding = false; renderRcDay(); return; }
+      bk.list[ref.id] = b;
+      applyRoomDelta(bkDelta(b, 1), function(ok2){
+        bk.adding = false;
+        if (ok2) {
+          clearGuestForm();
+          setStatus('rgStatus', 'Đã ghi khách ' + body.name + ': ' + what + '. Trang Đặt phòng trên web đã cập nhật số phòng.');
+        } else {
+          setStatus('rgStatus', 'Đã lưu khách nhưng chưa cập nhật được web. Kiểm tra mạng rồi bấm Lưu lại.', true);
+        }
+        renderRoomCal(); renderHome();
+      });
+    });
+  }
+  /* Change only a booking's guest details; its nights stay as tapped on the calendar. */
+  function openBkEdit(id){
+    var b = bk.list[id]; if (!b || canWrite === false) return;
+    bk.edit = id; bk.editCh = b.channel; bk.ret = document.activeElement;
+    $('bkWhen').textContent = bkWhenText(b) + ' · ' + bkRoomsText(b);
+    $('bkName').value = b.name; $('bkPhone').value = b.phone; $('bkDep').value = b.deposit ? num(b.deposit) : ''; $('bkNote').value = b.note;
+    setStatus('bkStatus', ''); renderBkEdit();
+    $('bkSheet').hidden = false; document.body.style.overflow = 'hidden';
+    $('bkName').focus({preventScroll:true});
+  }
+  function renderBkEdit(){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bkch]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-bkch') === bk.editCh)); });
+    $('bkSave').disabled = bk.busy; $('bkSave').textContent = bk.busy ? 'Đang lưu…' : 'Lưu thông tin khách';
+  }
+  function closeBk(){
+    if ($('bkSheet').hidden) return;
+    $('bkSheet').hidden = true; document.body.style.overflow = '';
+    bk.edit = null;
+    if (bk.ret && bk.ret.focus) bk.ret.focus({preventScroll:true});
+  }
+  function saveBkEdit(){
+    var b = bk.edit && bk.list[bk.edit]; if (!b || bk.busy || !dbApi) return;
+    var g = readGuest('bk');
+    if (!g.name) { setStatus('bkStatus', 'Nhập tên khách.', true); $('bkName').focus(); return; }
+    var body = bkStored(b);
+    body.name = g.name.slice(0, 80); body.phone = g.phone.slice(0, 20); body.channel = g.channel || b.channel; body.deposit = g.deposit; body.note = g.note.slice(0, 200);
+    body.updatedAt = new Date().toISOString();
+    var ref; try { ref = dbApi.doc('bookings/' + bk.edit); } catch (e) { return; }
+    bk.busy = true; renderBkEdit();
+    write(function(){ return ref.set(body); }, 'bkStatus').then(function(ok){
+      bk.busy = false; renderBkEdit();
+      if (ok) { closeBk(); showToast('Đã sửa thông tin khách ' + body.name + '.'); }
+    });
+  }
+  /* Khách hủy: the booking goes, and its rooms come off the website's calendar. */
+  function cancelBooking(id){
+    var b = bk.list[id]; if (!b || !dbApi) return;
+    var ref; try { ref = dbApi.doc('bookings/' + id); } catch (e) { return; }
+    var keep = bkStored(b);
+    write(function(){ return ref.delete(); }).then(function(ok){
+      if (!ok) return;
+      applyRoomDelta(bkDelta(b, -1), function(){
+        showToast('Đã bỏ đặt phòng của ' + b.name + ', lịch trên web đã trả lại phòng.', function(){
+          write(function(){ return ref.set(keep); }).then(function(ok2){ if (ok2) applyRoomDelta(bkDelta(b, 1)); });
+        });
+      });
+    });
+  }
+  $('bkClose').addEventListener('click', closeBk);
+  $('bkCancel').addEventListener('click', closeBk);
+  $('bkSheet').addEventListener('click', function(e){ if (e.target === $('bkSheet')) closeBk(); });
+  $('bkForm').addEventListener('submit', function(e){ e.preventDefault(); saveBkEdit(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeBk(); });
+  ['rgName', 'rgPhone', 'rgDep', 'rgNote'].forEach(function(id){ $(id).addEventListener('input', function(){ setStatus('rgStatus', ''); storeGuestDraft(); }); });
+  $('rgSave').addEventListener('click', saveNightGuest);
+  $('rdClose').addEventListener('click', closeNight);
+  $('rgSwap').addEventListener('click', function(){
+    rcal.room = rcal.room === 'single' ? 'double' : 'single';
+    setStatus('rgStatus', ''); renderRoomCal(); $('rgSwap').focus({preventScroll:true});
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b || b.disabled) return;
+    var rc = b.getAttribute('data-rgch');
+    if (rc) { bk.ch = rc; setStatus('rgStatus', ''); storeGuestDraft(); renderRcDay(); return; }
+    var gr = b.getAttribute('data-rgroom'), dd = +b.getAttribute('data-d');
+    if (gr) {
+      bk.qty = Math.max(0, Math.min(rcCount(rcal.room), bk.qty + dd));
+      setStatus('rgStatus', ''); storeGuestDraft(); renderRcDay();
+      refocus('[data-rgroom="' + gr + '"][data-d="' + dd + '"]', '[data-rgroom="' + gr + '"][data-d="' + (-dd) + '"]');
+      return;
+    }
+    if (b.hasAttribute('data-rgnight')) {
+      bk.nights = Math.max(1, Math.min(RD_MAX_NIGHTS, bk.nights + dd));
+      setStatus('rgStatus', ''); storeGuestDraft(); renderRcDay();
+      refocus('[data-rgnight][data-d="' + dd + '"]', '[data-rgnight][data-d="' + (-dd) + '"]');
+      return;
+    }
+    var rel = b.getAttribute('data-rd-release');
+    if (rel) { releaseUnnamed(rel); return; }
+    var ch = b.getAttribute('data-bkch');
+    if (ch) { bk.editCh = ch; renderBkEdit(); return; }
+    var ed = b.getAttribute('data-bk-edit');
+    if (ed) { openBkEdit(ed); return; }
+    var del = b.getAttribute('data-bk-del');
+    if (del) cancelBooking(del);
   });
 
   /* ================= HOME ================= */
@@ -4153,7 +4690,7 @@ a.tile:hover{border-color:var(--brand)}
       return Promise.resolve(c.use('user')).then(function(u){
         if (u && typeof u.can === 'function') return Promise.resolve(u.can('data.write')).then(function(v){ canWrite = v === false ? false : (v === true ? true : null); });
       }).catch(function(){}).then(function(){
-        subscribePrices(); subscribeOrders(); subscribeMonth(); subscribeRoomCal(); subscribeStays();
+        subscribePrices(); subscribeOrders(); subscribeMonth(); subscribeRoomCal(); subscribeStays(); subscribeBookings();
         renderSaveArea(); renderLedger(); renderOrder();
       });
     }).catch(dbOff);
@@ -4258,13 +4795,12 @@ a.tile:hover{border-color:var(--brand)}
   /* ================= Splash: thổ cẩm + chọn người ================= */
   var WISHES = ['Chúc bạn một ngày đắt khách!', 'Chúc bạn một ngày làm việc vui vẻ!', 'Chúc quán mình hôm nay thật đông khách!'];
   var staff = '', helloTimer = null, splashOpen = false;
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function openSplash(instant){
     var sp = $('splash');
     splashOpen = true;
     sp.classList.remove('leaving');
-    sp.classList.toggle('instant', !!instant);
+    sp.classList.add('instant');
     $('spAsk').hidden = false; $('spAsk').classList.remove('fading'); $('spHello').hidden = true; choosing = false;
     sp.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -4285,9 +4821,7 @@ a.tile:hover{border-color:var(--brand)}
       $('spGo').focus({preventScroll:true});
       choosing = false;
     }
-    if (reduceMotion) { showHello(); return; }
-    ask.classList.add('fading');
-    setTimeout(showHello, 550);
+    showHello();
   }
   function closeSplash(){
     clearTimeout(helloTimer);
@@ -4296,9 +4830,7 @@ a.tile:hover{border-color:var(--brand)}
     var sp = $('splash');
     if (location.hash && location.hash !== '#trang-chinh') location.hash = 'trang-chinh';
     function done(){ sp.hidden = true; sp.classList.remove('leaving'); document.body.style.overflow = ''; }
-    if (reduceMotion) { done(); return; }
-    sp.classList.add('leaving');
-    setTimeout(done, 500);
+    done();
   }
   function renderStaffBar(){
     $('staffBar').hidden = !staff;
