@@ -992,7 +992,26 @@ a.tile:hover{border-color:var(--brand)}
 #rcal .rc-top{margin:-18px -18px 14px;padding:12px 14px;color:#FFFFFF;background:linear-gradient(100deg,#163225 0%,#22432F 60%,#2C5039 100%);border-radius:17px 17px 0 0}
 #rcal .rc-top b{color:#FFFFFF;font-size:1.3rem}
 #rcal .rc-nav{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);color:#FFFFFF;box-shadow:none}
-.rc-help{margin:0;padding:12px 14px;border-radius:16px;background:#FFFFFF;border:1px solid var(--card-line);box-shadow:var(--shadow)}
+.rc-alert{border-radius:18px;padding:14px 16px;background:#FFF3DA;border:2px solid #E9A23B;color:#4A3108;box-shadow:0 12px 24px -18px rgba(150,90,0,.9)}
+.rc-alert.calm{background:#EEF5EF;border-color:#A9CDB2;color:#1F3D30;box-shadow:none}
+.ra-head{display:flex;gap:12px;align-items:center}
+.ra-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#E58A12;color:#FFFFFF;box-shadow:0 0 0 5px rgba(229,138,18,.18)}
+.rc-alert.calm .ra-ic{background:#2F7D4F;box-shadow:0 0 0 5px rgba(47,125,79,.14)}
+.ra-ic svg{width:25px;height:25px}
+.ra-t{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.22rem;line-height:1.25}
+.ra-s{margin:3px 0 0;font-size:.9rem;font-weight:600;opacity:.85}
+.ra-do{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#FCE3B5;font-weight:700;font-size:.95rem}
+.ra-sub{margin:14px 0 6px;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#7A5410}
+.ra-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.ra-sub + .ra-list{margin-top:0}
+.ra-list li{background:#FFFFFF;border-radius:12px;padding:9px 12px;display:grid;gap:2px;min-width:0}
+.ra-name{font-weight:700;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--ink)}
+.ra-tag{font-size:.74rem;font-weight:800;padding:2px 9px;border-radius:999px;background:#E58A12;color:#FFFFFF;line-height:1.5}
+.ra-tag.stay{background:#2F7D4F}
+.ra-tag.none{background:#8A7A5A}
+.ra-tag.out{background:#A8322D}
+.ra-meta{font-size:.88rem;color:#6B5A3A;overflow-wrap:anywhere}
+.ra-meta a{color:var(--brand);font-weight:700;white-space:nowrap}
 .rc-d{background:#FFFDF8}
 .rc-d.part{background:linear-gradient(180deg,#FFF6DC 0%,#FBE5AC 100%)}
 .rc-d.full{background:linear-gradient(180deg,#B8352D 0%,#952620 100%)}
@@ -1455,7 +1474,7 @@ a.tile:hover{border-color:var(--brand)}
     <span class="rf-txt"><b>Tìm phòng nhanh</b><small id="rfBarSub">Bấm để chọn ngày, xem còn mấy phòng trống</small></span>
     <span class="rf-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
   </button>
-  <p class="hint info-hint rc-help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01" stroke-width="2.6"/></svg><span>Bấm vào một <b>đêm</b> trên lịch rồi lướt xuống dưới lịch: xem khách đã đặt đêm đó, và điền <b>thông tin khách mới</b> (tên, đặt qua đâu, số phòng, số đêm). Phải điền xong mới bấm được <b>Lưu khách</b>. Trang Đặt phòng trên web chỉ đổi số phòng còn trống, tên, số điện thoại của khách chỉ lưu trong app.</span></p>
+  <section class="rc-alert" id="rcAlert" aria-live="polite" hidden></section>
   <p class="notice" id="rcalNote" hidden></p>
   <div class="grps rc-rooms" role="group" aria-label="Loại phòng">
     <button type="button" class="grp gpic" data-rc-room="single" aria-pressed="true"><span class="gart ph" style="background-image:url(img/r-s1.jpg)"></span><span class="g-t">Phòng đơn<small>3 phòng</small></span><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg></span></button>
@@ -3868,7 +3887,7 @@ a.tile:hover{border-color:var(--brand)}
         (k < today || canWrite === false || !rcal.loaded ? ' disabled' : '') + ' aria-label="Đêm ' + d + '/' + (m + 1) + ': ' + lb + '">' + d + '<small>' + lb + '</small></button>';
     }
     box.innerHTML = h + '</div>';
-    renderBookings(); renderRcDay();
+    renderBookings(); renderRcDay(); renderRcAlert();
     if (!$('rfSheet').hidden) renderFindSheet();
     renderFindBar();
     var nc = rcChangeCount();
@@ -3877,6 +3896,54 @@ a.tile:hover{border-color:var(--brand)}
     $('rcPublish').hidden = true;
     $('rcDiscard').disabled = rcal.busy || !nc;
   }
+  /* Tonight at a glance, at the top of the calendar: which rooms have guests, who arrives today, who leaves today,
+     so staff know which rooms to clean and get ready. */
+  function rcNightRooms(b, k){
+    var a = [];
+    if (N(b.rooms.doi[k])) a.push(N(b.rooms.doi[k]) + ' phòng đôi');
+    if (N(b.rooms.don[k])) a.push(N(b.rooms.don[k]) + ' phòng đơn');
+    return a.join(' · ');
+  }
+  function renderRcAlert(){
+    var el = $('rcAlert'); if (!el) return;
+    if (dbState !== 'ready' || !rcal.loaded) { el.hidden = true; return; }
+    var t = todayYmd(), y = rdAddDays(t, -1), p = t.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+    var nDon = N(rcal.saved.don[t]), nDoi = N(rcal.saved.doi[t]), total = nDon + nDoi;
+    var named = {don:0, doi:0}, rows = '', arriving = 0;
+    function arrives(b){ return !N(b.rooms.don[y]) && !N(b.rooms.doi[y]); }
+    bkGuestsOn(t).sort(function(a, b){ return arrives(b.b) - arrives(a.b); }).forEach(function(x){
+      var b = x.b, arrive = arrives(b), ch = bkChannel(b.channel), tel = b.phone.replace(/[^\d+]/g, '');
+      named.don += N(b.rooms.don[t]); named.doi += N(b.rooms.doi[t]);
+      if (arrive) arriving += N(b.rooms.don[t]) + N(b.rooms.doi[t]);
+      rows += '<li><span class="ra-name"><span class="ra-tag' + (arrive ? '' : ' stay') + '">' + (arrive ? 'Đến hôm nay' : 'Đang ở') + '</span>' + esc(b.name || 'Khách') + '</span>' +
+        '<span class="ra-meta">' + [rcNightRooms(b, t), 'trả phòng ' + dm(b.checkout), arrive ? esc(ch.t) : '', arrive && tel ? '<a href="tel:' + esc(tel) + '">' + esc(b.phone) + '</a>' : '']
+          .filter(Boolean).join(' · ') + '</span></li>';
+    });
+    var un = [];
+    if (nDoi > named.doi) un.push((nDoi - named.doi) + ' phòng đôi');
+    if (nDon > named.don) un.push((nDon - named.don) + ' phòng đơn');
+    if (un.length && bk.loaded) rows += '<li><span class="ra-name"><span class="ra-tag none">Chưa ghi tên</span>' + un.join(' · ') + '</span><span class="ra-meta">Đã đặt trên lịch nhưng chưa ghi tên khách</span></li>';
+    /* Guests who stayed last night and leave today: their rooms need cleaning */
+    var outs = Object.keys(bk.list).map(function(id){ return bk.list[id]; })
+      .filter(function(b){ return (N(b.rooms.don[y]) || N(b.rooms.doi[y])) && !N(b.rooms.don[t]) && !N(b.rooms.doi[t]); })
+      .map(function(b){ return '<li><span class="ra-name"><span class="ra-tag out">Trả phòng</span>' + esc(b.name || 'Khách') + '</span><span class="ra-meta">' + rcNightRooms(b, y) + ' · dọn lại sau khi khách đi</span></li>'; }).join('');
+    var day = DOW[dt.getDay()] + ', ' + dm(t);
+    el.hidden = false;
+    if (!total && !outs) {
+      el.className = 'rc-alert calm';
+      el.innerHTML = '<div class="ra-head"><span class="ra-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18.5v-9"/><path d="M3 14h18v4.5"/><path d="M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="11" r="1.8"/></svg></span><div><p class="ra-t">Đêm nay chưa có khách đặt phòng</p><p class="ra-s">' + day + ' · Cả ' + (rcCount('single') + rcCount('double')) + ' phòng đang trống</p></div></div>';
+      return;
+    }
+    el.className = 'rc-alert';
+    var kinds = [nDoi ? nDoi + ' phòng đôi' : '', nDon ? nDon + ' phòng đơn' : ''].filter(Boolean).join(' · ');
+    el.innerHTML = '<div class="ra-head"><span class="ra-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5"/><path d="M12 17.2h.01" stroke-width="2.8"/></svg></span><div>' +
+      '<p class="ra-t">' + (total ? 'Đêm nay có ' + total + ' phòng có khách' : 'Hôm nay có khách trả phòng') + '</p>' +
+      '<p class="ra-s">' + day + (kinds ? ' · ' + kinds : '') + '</p></div></div>' +
+      (arriving ? '<p class="ra-do">Dọn sạch, chuẩn bị sẵn ' + arriving + ' phòng cho khách đến hôm nay.</p>' : '') +
+      (total ? '<ul class="ra-list">' + rows + '</ul>' : '') +
+      (outs ? '<p class="ra-sub">Trả phòng hôm nay · cần dọn</p><ul class="ra-list">' + outs + '</ul>' : '');
+  }
+  setInterval(function(){ if (currentView === 'roomcal') renderRcAlert(); }, 60000);
   /* "Tìm phòng": how many rooms of each kind are still free on the picked night. */
   var DOW = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
   var rfView = null, rfReturn = null;
