@@ -65,7 +65,7 @@
 
     /* ---- La Pán Tẩn và quanh đó ---- */
     { id: 'hoa-dao-1', cat: 'flower', lat: 21.7931763, lng: 104.1837305, label: 'right',
-      name: { vi: 'Điểm ngắm hoa đào rừng (phía đông)', en: 'Wild peach blossom viewpoint (east)' },
+      name: { vi: 'Điểm ngắm hoa đào rừng La Pán Tẩn', en: 'La Pán Tẩn wild peach viewpoint' },
       tag: PEACH_TAG, tip: PEACH_TIP },
     {
       id: 'mam-xoi-lon', cat: 'terrace', lat: 21.7928859, lng: 104.1519540, major: true, label: 'bottom', labelLow: 'bottom',
@@ -149,7 +149,7 @@
       name: { vi: 'Mâm Xôi Hú Trù Lình', en: 'Hú Trù Lình terraces' },
       tag: { vi: 'Ruộng bậc thang', en: 'Terraces' } },
     { id: 'hoa-dao-2', cat: 'flower', lat: 21.7871071, lng: 104.0501642, label: 'right',
-      name: { vi: 'Điểm ngắm hoa đào rừng (phía tây)', en: 'Wild peach blossom viewpoint (west)' },
+      name: { vi: 'Điểm ngắm hoa đào rừng Háng Gằng', en: 'Háng Gằng wild peach viewpoint' },
       tag: PEACH_TAG, tip: PEACH_TIP }
   ];
 

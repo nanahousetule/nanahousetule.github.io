@@ -69,17 +69,46 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 @keyframes nhSoloIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.nh-solo-in{animation:none}}
 
-/* FAQ: compact */
-#faq{padding:52px 20px !important}
-#faq h2{font-size:clamp(24px,3.4vw,32px) !important}
-#faq .nh-faq > div:first-child{gap:6px !important}
-#faq .nh-faq > div:first-child p:not(.nh-eyebrow){font-size:14px !important}
-#faq .nh-faq > div:first-child a{min-height:38px !important;padding:0 16px !important;font-size:14px !important}
-#faq .nh-faq > div:last-child > div{padding:12px 0 !important;gap:12px !important}
-#faq .nh-faq > div:last-child > div > span{width:34px !important;height:34px !important}
-#faq .nh-faq > div:last-child > div > span svg{width:18px;height:18px}
-#faq h3{font-size:15px !important}
-#faq h3 + p{font-size:14px !important;line-height:1.5 !important}
+/* Đánh giá: một thanh ngang to, khách bấm vào mới mở các đánh giá */
+#reviews{padding:28px 16px !important}
+.nh-rev-box{max-width:1120px;margin:0 auto}
+.nh-rev-bar{display:block;list-style:none;cursor:pointer;border:1.5px solid rgba(255,255,255,.65);border-radius:20px;background:transparent;color:#FFFFFF;text-shadow:0 1px 6px rgba(0,0,0,.6);-webkit-tap-highlight-color:transparent;transition:border-color .25s ease}
+.nh-rev-bar::-webkit-details-marker{display:none}
+.nh-rev-bar::marker{content:""}
+.nh-rev-bar:focus-visible{outline:3px solid #F2B54A;outline-offset:3px}
+@media (hover:hover){.nh-rev-bar:hover{border-color:#F2B54A}}
+.nh-rev-row{display:flex;align-items:center;gap:16px;min-height:96px;padding:16px 20px}
+.nh-rev-score{flex:none;font-size:44px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.nh-rev-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.nh-rev-t{font-size:clamp(20px,3vw,26px);font-weight:700;line-height:1.2}
+.nh-rev-sub{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:#E4E8F2}
+.nh-rev-chev{flex:none;width:44px;height:44px;border-radius:999px;background:#F2B54A;color:#1B2A22;display:flex;align-items:center;justify-content:center;text-shadow:none;transition:transform .3s ease}
+.nh-rev-box[open] .nh-rev-chev{transform:rotate(180deg)}
+.nh-rev-body{display:flex;flex-direction:column;gap:20px;padding-top:20px}
+.nh-rev-box[open] .nh-rev-body{animation:nhRevIn .5s ease both}
+@keyframes nhRevIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.nh-rev-box[open] .nh-rev-body{animation:none}.nh-rev-chev{transition:none}}
+@media (max-width:480px){.nh-rev-row{gap:12px;padding:14px 16px;min-height:88px}.nh-rev-score{font-size:36px}}
+/* "Đừng bỏ lỡ mùa này": mục theo mùa, đổi chữ và ảnh mỗi mùa (hoa tớ dày, lúa chín…) */
+#mua-nay{scroll-margin-top:70px;color:#FFFFFF;padding:96px 20px;
+  background:linear-gradient(180deg,rgba(12,22,17,.6),rgba(12,22,17,.38) 45%,rgba(12,22,17,.62)),#3A2230 url("img/to-day-bg.jpg") 35% 50% / cover no-repeat}
+@media (max-width:760px){#mua-nay{background-image:linear-gradient(180deg,rgba(12,22,17,.6),rgba(12,22,17,.38) 45%,rgba(12,22,17,.62)),url("img/to-day-bg-sm.jpg");background-position:center,50% 50%}}
+.nh-sea-in{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.nh-sea-head{display:flex;flex-direction:column;gap:10px;max-width:720px}
+.nh-sea-head h2{margin:0;font-family:'Great Vibes','Be Vietnam Pro',sans-serif;font-size:clamp(56px,9vw,88px);line-height:1.05;letter-spacing:0;font-weight:400;text-shadow:0 3px 16px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4)}
+.nh-l-ko .nh-sea-head h2,.nh-l-zh .nh-sea-head h2,.nh-l-ru .nh-sea-head h2{font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.15}
+.nh-sea-head .nh-eyebrow{color:#F2D9A6 !important}
+.nh-sea-lead{margin:6px 0 0;font-size:17px;line-height:1.65;color:#EEF1EA;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.nh-sea-live,.nh-sea-pill{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;background:transparent;color:#FFFFFF;font-size:14px;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.6)}
+.nh-sea-live{padding:7px 14px}
+.nh-sea-pill{align-self:center;min-height:44px;padding:0 18px;text-decoration:none;font-size:15px}
+@media (hover:hover){.nh-sea-pill:hover{border-color:#F2B54A}}
+.nh-sea-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#F2B54A;animation:nhSeaPulse 1.8s ease-out infinite}
+@keyframes nhSeaPulse{0%{box-shadow:0 0 0 0 rgba(242,181,74,.75)}70%{box-shadow:0 0 0 11px rgba(242,181,74,0)}100%{box-shadow:0 0 0 0 rgba(242,181,74,0)}}
+.nh-sea-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:#F2B54A;color:#1B2A22;text-decoration:none;font-size:18px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.3);transition:transform .15s ease}
+.nh-sea-go:hover{color:#1B2A22;transform:translateY(-2px)}
+.nh-sea-go:active{transform:scale(.98)}
+@media (prefers-reduced-motion: reduce){.nh-sea-dot{animation:none}}
 /* Về chúng tôi: không có nền hoa văn, chữ viết tay như một lá thư */
 #about .nh-hand{background:radial-gradient(ellipse 45% 30% at 12% 8%,rgba(150,95,30,.16),transparent 70%),radial-gradient(ellipse 40% 28% at 92% 94%,rgba(140,85,25,.18),transparent 70%),radial-gradient(ellipse 25% 18% at 80% 30%,rgba(160,110,40,.08),transparent 70%),#E9D8B2 url("img/giay-cu.jpg") center / 640px repeat !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;border-radius:3px !important;outline-color:rgba(122,78,30,.35) !important;
@@ -159,18 +188,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 .nh-room-card{position:relative;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
 .nh-room-go::after{content:"";position:absolute;inset:0;z-index:1;border-radius:20px}
 @media (hover:hover){.nh-room-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(30,58,47,.14)}.nh-room-card:hover .nh-room-img img{transform:scale(1.04)}}
-
-/* "Thông tin cần biết" trên trang chủ: nền ảnh bản làng và ruộng, các ô trong suốt */
-.nh-info-photo{position:relative;border-radius:24px;overflow:hidden;padding:clamp(28px,4vw,52px);color:#FFFFFF;
-  background:linear-gradient(rgba(12,22,17,.42),rgba(12,22,17,.5)),#2F5A2A url("img/thong-tin-bg.jpg") 40% 85% / cover no-repeat;box-shadow:0 10px 30px rgba(20,36,28,.25)}
-@media (max-width:760px){.nh-info-photo{margin:0 -10px;padding:26px 18px;background-image:linear-gradient(rgba(12,22,17,.42),rgba(12,22,17,.52)),url("img/thong-tin-bg-sm.jpg");background-position:center,50% 80%}}
-.nh-info-photo .rv > p:first-child{color:#F2D9A6 !important}
-.nh-info-photo h2{color:#FFFFFF;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.nh-info-photo > div:last-child > .rv{background:rgba(12,22,17,.38) !important;border:1.5px solid rgba(255,255,255,.55);color:#FFFFFF;text-shadow:0 1px 5px rgba(0,0,0,.6)}
-.nh-info-photo h3{color:#FFFFFF}
-.nh-info-photo ul{color:#F1F4EE !important}
-.nh-info-photo strong{color:#F2D9A6 !important}
-.nh-info-photo > div:last-child > .rv > span:first-child{box-shadow:0 2px 8px rgba(0,0,0,.3)}
 
 /* Phần Phòng nghỉ: nền trong suốt, thấy ảnh ruộng phía sau */
 .nh-rooms-sec #rooms > .rv:first-child > p:first-child{color:#F2D9A6 !important;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -256,6 +273,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 <a href="#top" class="nh-brand nh-brand-live" aria-label="Nana House"><img src="img/logo-nana.png" alt="" width="52" height="52"><span class="nh-brand-t" aria-hidden="true"><span style="--i:0">N</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">a</span><span style="--i:4">&nbsp;</span><span style="--i:5">H</span><span style="--i:6">o</span><span style="--i:7">u</span><span style="--i:8">s</span><span style="--i:9">e</span></span></a>
 <nav class="nh-nav" aria-label="Menu">
 <a href="#about"><span class="vi">Về chúng tôi</span><span class="en">About us</span></a>
+<a href="mua-nay.html"><span class="vi">Mùa này</span><span class="en">This season</span></a>
 <a href="#rooms"><span class="vi">Phòng</span><span class="en">Rooms</span></a>
 <a href="#space"><span class="vi">Không gian</span><span class="en">Our space</span></a>
 <a href="thuc-don.html"><span class="vi">Thực đơn</span><span class="en">Menu</span></a>
@@ -345,6 +363,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 <text x="580" y="172" text-anchor="middle" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-weight="900" font-size="180" letter-spacing="-2" fill="url(#nhHmong)" stroke="#1E1B18" stroke-width="3" stroke-linejoin="round">Nana House</text>
 </svg>
 </h1>
+<a href="mua-nay.html" class="nh-sea-pill rv-load rv-d2" data-hoa-bung><span class="nh-sea-dot" aria-hidden="true"></span><span class="vi">Đang mùa hoa tớ dày</span><span class="en">Wild peach blossom season is on</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
 <div class="rv-load rv-d2" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
 <a href="#rooms" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F2B54A; color: #1B2A22; text-decoration: none; font-size: 16px; font-weight: 600"><span class="vi">Xem phòng</span><span class="en">See rooms</span>
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
@@ -368,6 +387,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 <p style="margin: 0"><span class="vi">Từ chính tình yêu ấy, hai anh em chúng tôi đã quyết định tự tay xây nên Nana House. Chúng tôi không thuê thợ, mọi góc nhà đều do hai anh em tự làm lấy, nên chi tiết nào ở đây cũng có tâm huyết của chúng tôi. Ngôi nhà nhỏ ở bản Ít Thái mở cửa đón bạn bè gần xa đến ngắm cảnh, thưởng thức món ăn quê và sống chậm lại giữa núi rừng. Homestay cũng là cách để chúng tôi góp phần phát triển du lịch địa phương, tạo thêm công ăn việc làm cho bà con quanh vùng và cho chính mình.</span><span class="en">That love is what led us, two siblings, to build Nana House with our own hands. We hired no builders, so every corner of the house is our own work and carries our hearts in it. Our small home in Ít Thái village welcomes friends from near and far to take in the scenery, taste local food and slow down among the mountains. The homestay is also our way of helping tourism grow here and creating jobs for local people, and for ourselves.</span></p>
 <p style="margin: 0; font-weight: 600; color: #1E3A2F"><span class="vi">Đến với Nana House, bạn không chỉ có một chỗ nghỉ chân. Ở đây luôn có một gia đình nhỏ giữa Tây Bắc chờ đón bạn quay lại.</span><span class="en">At Nana House you'll find more than a place to stay. There will always be a small family in the Northwest waiting to welcome you back.</span></p>
 </div>
+</div>
+</section>
+
+<div class="nh-strip" aria-hidden="true"></div>
+<!-- ĐỪNG BỎ LỠ MÙA NÀY: mỗi mùa đổi dòng "Đang diễn ra", tiêu đề, đoạn giới thiệu, ảnh nền (và trang mua-nay.html) (mùa hoa tớ dày tháng 12 – tháng 1, mùa lúa chín giữa tháng 8 – giữa tháng 9…) -->
+<section id="mua-nay">
+<div class="nh-sea-in">
+<div class="nh-sea-head rv">
+<span class="nh-sea-live"><span class="nh-sea-dot" aria-hidden="true"></span><span class="vi">Đang diễn ra · Tháng 12 – Tháng 1</span><span class="en">Happening now · Dec – Jan</span></span>
+<p class="nh-eyebrow nh-eyebrow-d"><span class="vi">Đừng bỏ lỡ mùa này</span><span class="en">Don't miss this season</span></p>
+<h2><span class="vi">Mùa hoa tớ dày</span><span class="en">Wild peach blossom season</span></h2>
+<span class="nh-orn" aria-hidden="true"></span>
+<p class="nh-sea-lead"><span class="vi">Tớ dày là tên người H'Mông gọi hoa đào rừng. Cuối năm, khi ruộng bậc thang đã gặt xong, những cây tớ dày nở hồng khắp sườn núi Mù Cang Chải, đẹp nhất vào tháng 12 và tháng 1.</span><span class="en">Tớ dày is the H'Mông name for the wild peach tree. At the end of the year, once the rice terraces are harvested, tớ dày trees bloom pink across the mountainsides of Mù Cang Chải, at their best in December and January.</span></p>
+</div>
+<a class="nh-sea-go rv" href="mua-nay.html" data-hoa-bung><span class="vi">Khám phá</span><span class="en">Explore</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
 </div>
 </section>
 
@@ -432,55 +466,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 </div>
 </div>
 
-<div id="info" class="nh-info-photo" style="display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 90px">
-<div class="rv" style="display: flex; flex-direction: column; gap: 10px">
-<p class="nh-eyebrow nh-eyebrow-d"><span class="vi">Thông tin cần biết</span><span class="en">Good to know</span></p>
-<h2 style="margin: 0; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700"><span class="vi">Trước khi đặt phòng</span><span class="en">Before you book</span></h2>
-<span class="nh-orn" aria-hidden="true"></span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-
-<div class="rv" style="background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="width: 44px; height: 44px; border-radius: 12px; background: #2B3A67; color: #EEF2EA; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15.6" cy="8.2" r="2.9"></circle><path d="M15.6 2.7 v1.3 M21 8.2 h-1.3 M19.5 4.3 l-.9.9 M11.7 4.3 l.9.9"></path><path d="M2.5 19.4 l5.5-7.3 l3.3 4.1 l2.6-2.9 l7.6 6.1"></path><path d="M2.3 20.7 c4 -.2 15 .1 19.4 -.1"></path></svg></span>
-<h3 style="margin: 4px 0 0; font-size: 18px; font-weight: 700"><span class="vi">Nhận &amp; trả phòng</span><span class="en">Check-in &amp; check-out</span></h3>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #4A5A50">
-<li><span class="vi">Nhận phòng: <strong style="color: #1B2A22">14:00</strong></span><span class="en">Check-in: <strong style="color: #1B2A22">2:00 pm</strong></span></li>
-<li><span class="vi">Trả phòng: <strong style="color: #1B2A22">12:00</strong></span><span class="en">Check-out: <strong style="color: #1B2A22">12:00 noon</strong></span></li>
-</ul>
-</div>
-
-<div class="rv" style="background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="width: 44px; height: 44px; border-radius: 12px; background: #A8322D; color: #EEF2EA; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.7 9.7 C6.2 9.6 3.6 8.3 2.6 5.2 C4.4 6.7 6.6 7.3 8.9 7.5"></path><path d="M15.3 9.7 C17.8 9.6 20.4 8.3 21.4 5.2 C19.6 6.7 17.4 7.3 15.1 7.5"></path><path d="M8.6 8.9 c-1 1.5-1 3.5-.4 5.3 c.6 1.9 1.2 3.4 1.5 4.6 c.6 1.6 4.1 1.6 4.7 0 c.3-1.2.9-2.7 1.5-4.6 c.6-1.8.6-3.8-.4-5.3 c-1.8-1.1-5.1-1.1-6.9 0z"></path><path d="M7.4 11 c-1.3 .2-2.4-.3-3-1.1"></path><path d="M16.6 11 c1.3 .2 2.4-.3 3-1.1"></path><path d="M10.2 12.5 h.01 M13.8 12.5 h.01"></path><path d="M10.7 18 c.4.4.8.5 1.3.5 s.9-.1 1.3-.5"></path></svg></span>
-<h3 style="margin: 4px 0 0; font-size: 18px; font-weight: 700"><span class="vi">Đặt cọc &amp; hủy phòng</span><span class="en">Deposit &amp; cancellation</span></h3>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #4A5A50">
-<li><span class="vi">Đặt cọc <strong style="color: #1B2A22">50%</strong> để giữ phòng.</span><span class="en">A <strong style="color: #1B2A22">50%</strong> deposit secures your room.</span></li>
-<li><span class="vi">Hủy trước 1 tuần: được hoàn lại tiền cọc.</span><span class="en">Cancel at least 1 week ahead: deposit refunded.</span></li>
-<li><span class="vi">Hủy trong vòng 1 tuần: không hoàn cọc.</span><span class="en">Cancel within 1 week: deposit not refunded.</span></li>
-</ul>
-</div>
-
-<div class="rv" style="background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="width: 44px; height: 44px; border-radius: 12px; background: #2B3A67; color: #EEF2EA; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12 h17 c-.4 4.4-3.8 7.6-8.5 7.6 S3.9 16.4 3.5 12z"></path><path d="M9.1 19.3 l-.6 1.7 h7 l-.6-1.7"></path><path d="M5.7 12 c.6-2.6 3.2-4.2 6.3-4.2 s5.7 1.6 6.3 4.2"></path><path d="M14.6 2.8 L19.6 9.4 M17.3 2.4 L20.9 8.6"></path><path d="M8.4 6 c-.7-.9-.1-1.6-.6-2.6 M11.1 5.4 c-.7-.9-.1-1.6-.6-2.6"></path></svg></span>
-<h3 style="margin: 4px 0 0; font-size: 18px; font-weight: 700"><span class="vi">Đồ ăn</span><span class="en">Meals</span></h3>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #4A5A50">
-<li><span class="vi">Đồ ăn cần <strong style="color: #1B2A22">đặt trước</strong>.</span><span class="en">Meals must be <strong style="color: #1B2A22">ordered in advance</strong>.</span></li>
-<li><span class="vi">Nhắn Zalo 0828 206 122 để đặt món.</span><span class="en">Message us on Zalo (0828 206 122) to order.</span></li>
-</ul>
-</div>
-
-<div class="rv" style="background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="width: 44px; height: 44px; border-radius: 12px; background: #A8322D; color: #EEF2EA; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.4 c2.5-3.2 5-4.6 7.2-4 c1.6.4 2.4 1.9 4.1 1.6 c2-.4 3.6-2.6 7.7-1.4"></path><path d="M2.6 13 c3.2-1.6 6.3-1.3 9.3-.2 s6 1 9.5-.6"></path><path d="M2.4 16.6 c3.4-1.4 6.6-1 9.6.1 s6.2.9 9.6-.5"></path><path d="M2.6 20.2 c3.2-1.2 6.4-.8 9.4.2 s6 .8 9.5-.4"></path><path d="M13.6 21 c-1-2.4 1.4-3.8.4-6.4 c-.7-1.7.6-3.3.3-5"></path></svg></span>
-<h3 style="margin: 4px 0 0; font-size: 18px; font-weight: 700"><span class="vi">Đi từ Hà Nội</span><span class="en">Getting here from Hanoi</span></h3>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #4A5A50">
-<li><span class="vi">Tự lái ô tô, đi xe máy hoặc xe khách giường nằm.</span><span class="en">Drive yourself by car or motorbike, or take a sleeper bus.</span></li>
-<li><span class="vi">Nana House không có xe đón.</span><span class="en">Nana House has no pick-up service.</span></li>
-<li><a href="mu-cang-chai.html#luu-y" style="color: inherit; font-weight: 700; text-decoration: underline"><span class="vi">Xem nhà xe gợi ý ›</span><span class="en">See suggested bus companies ›</span></a></li>
-</ul>
-</div>
-
-</div>
-</div>
-
 </div>
 </section>
 
@@ -532,54 +517,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 </section>
 
 <div class="nh-strip" aria-hidden="true"></div>
-<section id="faq" style="background: #E6DCC6 url('img/linen.jpg') 0 0 / 250px 250px repeat; box-shadow: inset 0 10px 18px -12px rgba(30, 27, 24, 0.35), inset 0 -10px 18px -12px rgba(30, 27, 24, 0.35); color: #1E1B18; padding: 96px 24px; scroll-margin-top: 70px">
-<div class="nh-faq" style="max-width: 1120px; margin: 0 auto">
-<div class="rv" style="display: flex; flex-direction: column; gap: 10px">
-<p class="nh-eyebrow"><span class="vi">Hỏi đáp</span><span class="en">FAQ</span></p>
-<h2 style="margin: 0; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700"><span class="vi">Câu hỏi thường gặp</span><span class="en">Frequently asked questions</span></h2>
-<span class="nh-orn" aria-hidden="true"></span>
-<p style="margin: 8px 0 4px; font-size: 15px; line-height: 1.6; color: #4A4338"><span class="vi">Chưa thấy câu trả lời bạn cần? Nhắn Nana House qua Zalo.</span><span class="en">Can't find your answer? Message us on Zalo.</span></p>
-<a href="https://zalo.me/0828206122" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #2B3A67; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span class="vi">Hỏi qua Zalo</span><span class="en">Ask on Zalo</span></a>
-</div>
-<div style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(30, 27, 24, 0.16)">
-
-<div class="rv" style="display: flex; gap: 16px; align-items: flex-start; padding: 22px 0; border-top: 1px solid rgba(30, 27, 24, 0.16)">
-<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #2B3A67; color: #2B3A67; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 16.2 H3.4 c-.6 0-.9-.4-.9-1 v-2 c0-.8.5-1.4 1.3-1.6 l2.1-.6 l2-3.3 c.4-.7 1.1-1.1 1.9-1.1 h4.6 c.8 0 1.4.4 1.9 1 l2.4 3.3 l1.8.5 c.8.2 1.3.9 1.3 1.7 v2.1 c0 .6-.4 1-1 1 h-1.1"></path><path d="M9.1 16.2 h5.7"></path><circle cx="6.9" cy="16.3" r="2.1"></circle><circle cx="17" cy="16.3" r="2.1"></circle><path d="M6.3 11.1 h11.2"></path><path d="M11.6 7.6 v3.4"></path><path d="M2.6 20.3 c3.2-.3 15.6.2 18.9-.1"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700"><span class="vi">Có chỗ để ô tô không?</span><span class="en">Is there car parking?</span></h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4338"><span class="vi">Có, ngay cạnh homestay có bãi đỗ xe ô tô (có thu phí).</span><span class="en">Yes, there is a paid car park right next to the homestay.</span></p>
-</div>
-</div>
-
-<div class="rv" style="display: flex; gap: 16px; align-items: flex-start; padding: 22px 0; border-top: 1px solid rgba(30, 27, 24, 0.16)">
-<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #A8322D; color: #A8322D; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 c1 2.5 4 4.1 4 7.6 a4 4 0 0 1-8 0 c0-1.9 1-3 2-4 c.2 1.4.9 2.2 1.8 2.5 c-.4-2.2-.5-4 .2-6.1z"></path><path d="M12 14.2 c-.9-.8-1-2-.2-3 c.9.6 1.6 1.6 1.2 2.6"></path><path d="M4.2 20.4 l15.6-3.8"></path><path d="M4.2 16.6 l15.6 3.8"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700"><span class="vi">Mùa đông có sưởi không?</span><span class="en">Is there heating in winter?</span></h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4338"><span class="vi">Có, mùa đông Nana House có sưởi ở ngoài sân.</span><span class="en">Yes, in winter there is heating out in the yard.</span></p>
-</div>
-</div>
-
-<div class="rv" style="display: flex; gap: 16px; align-items: flex-start; padding: 22px 0; border-top: 1px solid rgba(30, 27, 24, 0.16)">
-<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #2B3A67; color: #2B3A67; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 7.6 c6-.5 12.4.4 18.4-.1 l.1 9.3 c-6 .4-12.4-.4-18.4.1z"></path><circle cx="12" cy="12.2" r="2.5"></circle><path d="M5.4 10 c.5 0 .9-.4.9-.9 M18.6 14.4 c-.5 0-.9.4-.9.9"></path><path d="M4.8 19.6 c4.6-.3 9.8.3 14.6-.1"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700"><span class="vi">Thanh toán bằng cách nào?</span><span class="en">How can I pay?</span></h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4338"><span class="vi">Bạn có thể trả bằng tiền mặt hoặc chuyển khoản.</span><span class="en">You can pay in cash or by bank transfer.</span></p>
-</div>
-</div>
-
-<div class="rv" style="display: flex; gap: 16px; align-items: flex-start; padding: 22px 0; border-top: 1px solid rgba(30, 27, 24, 0.16)">
-<span style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #A8322D; color: #A8322D; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12.6 c-2.7 0-4.8 2.6-4.8 4.6 c0 1.6 1.4 2.3 2.7 2 c.8-.2 1.3-.5 2.1-.5 s1.3.3 2.1.5 c1.3.3 2.7-.4 2.7-2 c0-2-2.1-4.6-4.8-4.6z"></path><path d="M9.4 4.9 c-1 0-1.6 1.1-1.5 2.4 c.1 1.2.8 2.1 1.6 2.1 s1.4-1 1.3-2.2 c-.1-1.3-.6-2.3-1.4-2.3z"></path><path d="M14.6 4.9 c1 0 1.6 1.1 1.5 2.4 c-.1 1.2-.8 2.1-1.6 2.1 s-1.4-1-1.3-2.2 c.1-1.3.6-2.3 1.4-2.3z"></path><path d="M5.2 9.6 c-.9.3-1.2 1.4-.8 2.4 c.4 1 1.2 1.6 1.9 1.3 s1-1.3.6-2.3 c-.3-.9-1-1.6-1.7-1.4z"></path><path d="M18.8 9.6 c.9.3 1.2 1.4.8 2.4 c-.4 1-1.2 1.6-1.9 1.3 s-1-1.3-.6-2.3 c.3-.9 1-1.6 1.7-1.4z"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 4px; padding-top: 2px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 700"><span class="vi">Có nhận thú cưng không?</span><span class="en">Are pets allowed?</span></h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A4338"><span class="vi">Có, Nana House có nhận thú cưng.</span><span class="en">Yes, pets are welcome.</span></p>
-</div>
-</div>
-
-</div>
-</div>
-</section>
-
-<div class="nh-strip" aria-hidden="true"></div>
 <section id="an-choi" class="nh-hub">
 <div class="nh-hub-in">
 <div class="rv nh-hub-head">
@@ -608,24 +545,20 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 </section>
 
 <div class="nh-strip" aria-hidden="true"></div>
-<section id="reviews" style="background: linear-gradient(180deg, rgba(14, 22, 42, 0.66) 0%, rgba(14, 22, 42, 0.52) 50%, rgba(14, 22, 42, 0.6) 100%), #2B3A67 url('img/reviews-bg.jpg') center 65% / cover no-repeat; color: #FFFFFF; padding: 96px 24px; scroll-margin-top: 70px">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<div class="rv" style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
-<p class="nh-eyebrow nh-eyebrow-d"><span class="vi">Đánh giá</span><span class="en">Reviews</span></p>
-<h2 style="margin: 0; font-size: clamp(32px, 4.5vw, 46px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 700"><span class="vi">Khách nói gì về Nana House</span><span class="en">What our guests say</span></h2>
-<span class="nh-orn" aria-hidden="true"></span>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DCE1EE"><span class="vi">Đọc cảm nhận của khách đã ở Nana House trên Google Maps, hoặc để lại đánh giá sau chuyến đi của bạn.</span><span class="en">Read what guests say about Nana House on Google Maps, or leave your own review after your stay.</span></p>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 8px">
-<span style="font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -0.02em">5.0</span>
-<span style="display: flex; flex-direction: column; gap: 6px">
-<span role="img" aria-label="5/5" style="display: flex; gap: 3px"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg></span>
-<span style="font-size: 15px; color: #DCE1EE"><span class="vi">18 đánh giá trên Google</span><span class="en">18 reviews on Google</span></span>
+<section id="reviews" style="background: linear-gradient(180deg, rgba(14, 22, 42, 0.66) 0%, rgba(14, 22, 42, 0.52) 50%, rgba(14, 22, 42, 0.6) 100%), #2B3A67 url('img/reviews-bg.jpg') center 65% / cover no-repeat; color: #FFFFFF; scroll-margin-top: 70px">
+<details id="nh-rev-box" class="nh-rev-box">
+<summary class="nh-rev-bar rv"><span class="nh-rev-row">
+<span class="nh-rev-score">5.0</span>
+<span class="nh-rev-mid">
+<span class="nh-rev-t"><span class="vi">Đánh giá của khách</span><span class="en">Guest reviews</span></span>
+<span class="nh-rev-sub"><span role="img" aria-label="5/5" style="display: flex; gap: 2px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2B54A" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"></path></svg></span><span><span class="vi">18 đánh giá trên Google</span><span class="en">18 reviews on Google</span></span></span>
 </span>
-</div>
-</div>
+<span class="nh-rev-chev" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+</span></summary>
+<div class="nh-rev-body">
 <div class="nh-revs" style="column-width: 320px; column-gap: 16px">
 
-<article class="rv" style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<article style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 12px">
 <span aria-hidden="true" style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 999px; background: #2B3A67; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">R</span>
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Ramon DB</strong><span style="font-size: 13px; color: #6B6355">Local Guide · <span class="vi">Tháng 11/2026</span><span class="en">Nov 2026</span></span></span>
@@ -635,7 +568,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 <p style="margin: 0; font-size: 13px; color: #6B6355"><span class="vi">Phòng 5 · Dịch vụ 5 · Vị trí 5</span><span class="en">Rooms 5 · Service 5 · Location 5</span></p>
 </article>
 
-<article class="rv" style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<article style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 12px">
 <span aria-hidden="true" style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 999px; background: #1E3A2F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">S</span>
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Sơn Liều</strong><span style="font-size: 13px; color: #6B6355">Local Guide · <span class="vi">Tháng 10/2026</span><span class="en">Oct 2026</span></span></span>
@@ -645,7 +578,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 <p style="margin: 0; font-size: 13px; color: #6B6355"><span class="vi">Phòng 5 · Dịch vụ 5 · Vị trí 5</span><span class="en">Rooms 5 · Service 5 · Location 5</span></p>
 </article>
 
-<article class="rv" style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<article style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 12px">
 <span aria-hidden="true" style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 999px; background: #A8322D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">Q</span>
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Quynh Anh Le</strong><span style="font-size: 13px; color: #6B6355"><span class="vi">Tháng 9/2026</span><span class="en">Sep 2026</span></span></span>
@@ -654,7 +587,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 <p class="nh-rev-text is-clamp" style="margin: 0; font-size: 15px; line-height: 1.6; color: #2E2A24"><span style="display: block">Phòng 10 điểm nhé ạ, home mới mở siêu sạch</span><span style="display: block">Chị chủ cũng nhiệt tình nữa ạ</span><span style="display: block">Rất rất recommend nhé ạ</span></p>
 </article>
 
-<article class="rv" style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<article style="break-inside: avoid; margin: 0 0 16px; background: #F7F2E7; color: #1E1B18; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 12px">
 <span aria-hidden="true" style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 999px; background: #8A6A2E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700">P</span>
 <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">Phong Tran</strong><span style="font-size: 13px; color: #6B6355">Local Guide · <span class="vi">Tháng 10/2026</span><span class="en">Oct 2026</span></span></span>
@@ -665,11 +598,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
 </article>
 
 </div>
-<div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="https://maps.app.goo.gl/Ee3kjyeRzW47iBqr8" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #F2B54A; color: #1B2A22; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9-4.4-4.1 6-.7z"></path></svg><span class="vi">Xem đánh giá trên Google Maps</span><span class="en">Read reviews on Google Maps</span></a>
 <a href="https://maps.app.goo.gl/Ee3kjyeRzW47iBqr8" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1.5px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg><span class="vi">Viết đánh giá</span><span class="en">Write a review</span></a>
 </div>
 </div>
+</details>
 </section>
 
 <div class="nh-strip" aria-hidden="true"></div>
@@ -851,9 +785,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #F2B54A;outline-offset:3p
   }
   window.addEventListener('load', setup);
   window.addEventListener('hashchange', function () { setTimeout(setup, 50); });
+  var box = document.getElementById('nh-rev-box');
+  if (box) box.addEventListener('toggle', function () { if (box.open) setTimeout(setup, 30); });
   setTimeout(setup, 300);
 })();
 </script>
+<script src="js/hoa-roi.js" data-che-do="nut"></script>
 <script src="js/site.js"></script>
 <script>
 /* Về chúng tôi: cây bút lông vũ (lông chim trắng, thân kim loại) đặt nằm ở góc dưới bên phải tờ giấy, lông khẽ đung đưa */
